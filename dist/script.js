@@ -4,6 +4,28 @@
   const isCinematic = () => !reducedMotion && !root.classList.contains("is-lightweight");
   const cinematicVideo = document.querySelector("[data-cinematic-video]");
   const lightweightSwitch = document.querySelector("[data-lightweight-switch]");
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+  const themeToggleLabel = document.querySelector("[data-theme-toggle-label]");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function updateThemeToggle() {
+    const isLight = root.dataset.theme === "light";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+    }
+    if (themeToggleLabel) themeToggleLabel.textContent = isLight ? "Dark mode" : "Light mode";
+    themeColor?.setAttribute("content", isLight ? "#f2f4ed" : "#06070a");
+  }
+
+  function setTheme(theme, { persist = false } = {}) {
+    if (theme === "light") root.dataset.theme = "light";
+    else delete root.dataset.theme;
+    if (persist) {
+      try { localStorage.setItem("dhruv-portfolio-theme", theme); } catch {}
+    }
+    updateThemeToggle();
+  }
 
   function updateLightweightSwitch() {
     if (!lightweightSwitch) return;
@@ -73,6 +95,10 @@
       window.location.assign(url);
     });
   }
+  updateThemeToggle();
+  themeToggle?.addEventListener("click", () => {
+    setTheme(root.dataset.theme === "light" ? "dark" : "light", { persist: true });
+  });
   watchForSlowFrames();
   window.setTimeout(loadCinematicVideo, 360);
 
@@ -294,20 +320,14 @@
   let pipelineContext;
   let pipelineBox = { width: 0, height: 0 };
   let pipelineFrame;
-  const pipelineDust = Array.from({ length: 54 }, (_, index) => ({
-    x: (Math.sin(index * 12.9898) * 43758.5453) % 1,
-    y: (Math.sin((index + 31) * 78.233) * 19642.349) % 1,
-    phase: index * .71,
-    size: .55 + (index % 4) * .28
-  }));
   function pipelinePoint(x, y) { return { x: x * pipelineBox.width, y: y * pipelineBox.height }; }
   function blendPoint(from, to, amount) { return { x: from.x + (to.x - from.x) * amount, y: from.y + (to.y - from.y) * amount }; }
   function drawPipelineLink(from, to, alpha, width = 1) {
     if (!pipelineContext || alpha <= 0) return;
     const gradient = pipelineContext.createLinearGradient(from.x, from.y, to.x, to.y);
-    gradient.addColorStop(0, `rgba(151,185,255,${(alpha * .18).toFixed(3)})`);
-    gradient.addColorStop(.48, `rgba(200,255,84,${alpha.toFixed(3)})`);
-    gradient.addColorStop(1, `rgba(200,255,84,${(alpha * .14).toFixed(3)})`);
+    gradient.addColorStop(0, `rgba(136,168,255,${(alpha * .18).toFixed(3)})`);
+    gradient.addColorStop(.48, `rgba(110,231,255,${alpha.toFixed(3)})`);
+    gradient.addColorStop(1, `rgba(110,231,255,${(alpha * .14).toFixed(3)})`);
     pipelineContext.strokeStyle = gradient;
     pipelineContext.lineWidth = width;
     pipelineContext.beginPath(); pipelineContext.moveTo(from.x, from.y); pipelineContext.lineTo(to.x, to.y); pipelineContext.stroke();
@@ -316,7 +336,7 @@
     if (!pipelineContext || alpha <= 0) return;
     const point = blendPoint(from, to, offset);
     pipelineContext.beginPath(); pipelineContext.arc(point.x, point.y, 2.25, 0, Math.PI * 2);
-    pipelineContext.fillStyle = `rgba(216,255,130,${alpha.toFixed(3)})`; pipelineContext.fill();
+    pipelineContext.fillStyle = `rgba(142,239,255,${alpha.toFixed(3)})`; pipelineContext.fill();
   }
   function preparePipelineCanvas() {
     if (!pipelineCanvas) return;
@@ -338,12 +358,6 @@
     const outcomes = clamp((progress - .68) / .2, 0, 1);
     const { width, height } = pipelineBox;
     pipelineContext.clearRect(0, 0, width, height);
-    pipelineDust.forEach((particle) => {
-      const x = ((particle.x + Math.sin(now / 2600 + particle.phase) * .008 + 1) % 1) * width;
-      const y = ((particle.y + Math.cos(now / 3200 + particle.phase) * .008 + 1) % 1) * height;
-      pipelineContext.beginPath(); pipelineContext.arc(x, y, particle.size, 0, Math.PI * 2);
-      pipelineContext.fillStyle = `rgba(188,223,178,${(.08 + map * .09).toFixed(3)})`; pipelineContext.fill();
-    });
     const hub = pipelinePoint(.5, .5);
     const sources = [[.08,.3],[.26,.11],[.91,.3],[.22,.79],[.78,.85]].map(([x, y]) => blendPoint(pipelinePoint(x, y), hub, map * .32));
     const destinations = [[.1,.21],[.92,.52],[.34,.93],[.88,.75]].map(([x, y]) => pipelinePoint(x, y));
@@ -354,9 +368,12 @@
       drawPipelinePacket(source, hub, travel, map * .86 + ai * .16);
     });
     if (ai > 0) {
-      pipelineContext.strokeStyle = `rgba(200,255,84,${(.13 + ai * .28).toFixed(3)})`;
+      const signalLength = Math.min(width, height) * (.12 + ai * .05);
+      pipelineContext.strokeStyle = `rgba(110,231,255,${(.13 + ai * .28).toFixed(3)})`;
       pipelineContext.lineWidth = 1;
-      pipelineContext.beginPath(); pipelineContext.arc(hub.x, hub.y, Math.min(width, height) * (.17 + ai * .05), 0, Math.PI * 2); pipelineContext.stroke();
+      [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(([dx, dy]) => {
+        pipelineContext.beginPath(); pipelineContext.moveTo(hub.x, hub.y); pipelineContext.lineTo(hub.x + dx * signalLength, hub.y + dy * signalLength); pipelineContext.stroke();
+      });
     }
     destinations.forEach((destination, index) => {
       drawPipelineLink(hub, destination, outcomes * .7 + ai * .18, 1 + outcomes * .35);

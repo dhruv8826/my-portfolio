@@ -4,15 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#06070a" />
-    <meta name="description" content="Dhruv Sharma brings enterprise technology depth, business context and practical AI exploration to consequential business questions." />
+    <meta name="description" content="A no-pressure way to explore where AI and technology may—or may not—make a useful difference to a business." />
     <meta property="og:title" content="Dhruv Sharma — Business, Technology & AI Perspective" />
-    <meta property="og:description" content="A business-first perspective on complex systems, technology strategy and AI proof-of-concept thinking." />
+    <meta property="og:description" content="A business-first, no-pressure conversation about where AI and technology may genuinely help." />
     <meta property="og:type" content="website" />
     <title>Dhruv Sharma — Business, Technology & AI Perspective</title>
     <script>
       (() => {
         const root = document.documentElement;
         const query = new URLSearchParams(window.location.search);
+        try {
+          if (localStorage.getItem("dhruv-portfolio-theme") === "light") root.dataset.theme = "light";
+        } catch {}
         const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
         const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const slowUpdate = window.matchMedia("(update: slow)").matches;
@@ -46,7 +49,10 @@
         <a href="#possibilities">Possibilities</a>
         <a href="#contact">Conversation</a>
       </nav>
-      <a class="nav-contact" href="#contact">Start a conversation</a>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"><span data-theme-toggle-label>Light mode</span></button>
+        <a class="nav-contact" href="#contact">Start a conversation</a>
+      </div>
     </header>
 
     <main id="main">
@@ -62,32 +68,32 @@
           <div class="face-orbit orbit-right" aria-hidden="true"></div>
           <div class="pipeline-stage" aria-label="A business network connecting customer, market, sales, operations and information through practical AI">
             <div class="pipeline-grid" aria-hidden="true"></div><canvas id="pipeline-canvas" aria-hidden="true"></canvas>
-            <span class="pipeline-node input-node input-customer">Customer<br />signal</span><span class="pipeline-node input-node input-market">Market<br />demand</span><span class="pipeline-node input-node input-sales">Sales<br />motion</span><span class="pipeline-node input-node input-operations">Operations</span><span class="pipeline-node input-node input-information">Information</span>
-            <div class="hub-seed" aria-hidden="true"><i></i><span>UNMAPPED<br />SIGNALS</span></div>
-            <div class="pipeline-hub"><span class="hub-state hub-network">BUSINESS NETWORK</span><span class="hub-state hub-map">DECISION MAP</span><span class="hub-state hub-ai">AI LAYER</span><b>CONNECTED<br />SIGNALS</b><em>from signal to action</em></div>
-            <div class="pipeline-pulse" aria-hidden="true"><span>AI / CONTEXTUAL</span></div>
-            <span class="pipeline-node output-node output-marketing">Marketing<br />momentum</span><span class="pipeline-node output-node output-sales">Sales<br />signals</span><span class="pipeline-node output-node output-workflow">Smarter<br />workflow</span><span class="pipeline-node output-node output-model">Decision<br />model</span>
-            <div class="pipeline-outcome"><span>CONNECTED CONTEXT</span><strong>PRACTICAL PROOF</strong><span>BETTER BUSINESS MOVE</span></div>
+            <span class="pipeline-node input-node input-customer">Customer data</span><span class="pipeline-node input-node input-market">Market pulse</span><span class="pipeline-node input-node input-sales">Sales activity</span><span class="pipeline-node input-node input-operations">Operations flow</span><span class="pipeline-node input-node input-information">Connected knowledge</span>
+            <div class="hub-seed" aria-hidden="true"><i></i><span>LIVE<br />SIGNAL MESH</span></div>
+            <div class="pipeline-hub"><span class="hub-state hub-network">SIGNAL MESH</span><span class="hub-state hub-map">DATA FABRIC</span><span class="hub-state hub-ai">AI ORCHESTRATION</span><b>INTELLIGENCE<br />FLOW</b><em>context into action</em></div>
+            <div class="pipeline-pulse" aria-hidden="true"><span>AI / IN THE FLOW</span></div>
+            <span class="pipeline-node output-node output-marketing">Marketing engine</span><span class="pipeline-node output-node output-sales">Sales intelligence</span><span class="pipeline-node output-node output-workflow">Workflow automation</span><span class="pipeline-node output-node output-model">Decision support</span>
+            <div class="pipeline-outcome"><span>CONNECTED CONTEXT</span><strong>INTELLIGENT PROOF</strong><span>BETTER BUSINESS MOVE</span></div>
           </div>
           <div class="face-copy wrap">
             <article class="face-message is-active" data-face-message="0">
-              <p class="eyebrow">A business is already a system</p>
-              <p class="face-statement">Every signal<br />is <span>connected.</span></p>
+              <p class="eyebrow">AI is everywhere. Clarity is not.</p>
+              <p class="face-statement">Could it make your<br /><span>business better?</span></p>
             </article>
             <article class="face-message" data-face-message="1">
-              <p class="eyebrow">Make the system legible</p>
-              <p class="face-statement">Turn scattered inputs<br />into a shared <span>map.</span></p>
+              <p class="eyebrow">Start with how the business works</p>
+              <p class="face-statement">Not with a tool<br />or a <span>pitch.</span></p>
             </article>
             <article class="face-message" data-face-message="2">
-              <p class="eyebrow">AI, in context</p>
-              <p class="face-statement">Apply AI where it<br />compounds <span>judgement.</span></p>
+              <p class="eyebrow">Explore the real possibilities</p>
+              <p class="face-statement">See where AI could<br /><span>actually help.</span></p>
             </article>
             <article class="face-message face-message-final" data-face-message="3">
               <p class="eyebrow">Dhruv Sharma / business, technology & AI perspective</p>
-              <h1>Turn connected signals<br />into <span>better moves.</span></h1>
-              <p>Marketing, sales, operations and decisions get stronger when information can move across the whole business.</p>
+              <h1>Make a better call<br />on <span>what AI could do.</span></h1>
+              <p>A low-pressure conversation to understand the business, consider possibilities, and decide whether an experiment is truly worth pursuing.</p>
               <div class="hero-actions">
-                <a class="button button-light" href="#perspective">Meet the perspective</a>
+                <a class="button button-light" href="#possibilities">Explore the question</a>
                 <a class="text-link" href="#contact">Start a private conversation</a>
               </div>
             </article>
@@ -111,17 +117,18 @@
           </figure>
           <div class="identity-copy wrap">
             <article class="identity-message is-active" data-identity-message="0">
-              <p class="eyebrow">The person behind the perspective</p>
-              <h2>I’m Dhruv Sharma.<br /><span>Here to make sense</span><br />of what could move.</h2>
+              <p class="eyebrow">The person behind the conversation</p>
+              <h2>I’m Dhruv Sharma.<br /><span>Here to make a new</span><br />direction easier to examine.</h2>
             </article>
             <article class="identity-message" data-identity-message="1">
-              <p class="eyebrow">The way I look at it</p>
-              <h2>Business context.<br /><span>Useful technology.</span><br />Practical proof.</h2>
+              <p class="eyebrow">Experience behind the perspective</p>
+              <h2>Technical depth.<br /><span>Business perspective.</span><br />A grounded starting point.</h2>
+              <p>Built through years in enterprise technology and an MBA from IIM Kozhikode—then applied with the humility to understand what is actually needed first.</p>
             </article>
             <article class="identity-message" data-identity-message="2">
-              <p class="eyebrow">The conversation to have</p>
-              <h2>Before a technical brief,<br />there is a <span>business decision.</span></h2>
-              <p>That is the moment I’m interested in: turning a possible direction into a clear, grounded next move.</p>
+              <p class="eyebrow">What we would explore</p>
+              <h2>Before a solution,<br />there is a <span>business question.</span></h2>
+              <p>Context, possible routes, likely benefits, drawbacks, cost and practical readiness—then an honest call on whether anything deserves a next step.</p>
             </article>
           </div>
           <div class="identity-progress wrap" aria-hidden="true"><span>Perspective in focus</span><i><b></b></i><span>Scroll to reveal</span></div>
@@ -131,16 +138,31 @@
       <section class="concise-possibilities section" id="possibilities">
         <div class="wrap">
           <div class="concise-intro">
-            <div class="section-meta reveal-on-scroll"><span>02</span><p>Possibilities</p></div>
-            <div><p class="kicker reveal-on-scroll">Technology can make more things possible</p><h2 class="display reveal-on-scroll">Start with what is<br /><span>currently difficult.</span></h2></div>
+            <div class="section-meta reveal-on-scroll"><span>02</span><p>Questions worth exploring</p></div>
+            <div><p class="kicker reveal-on-scroll">Examples, not promises</p><h2 class="display reveal-on-scroll">Not every business needs AI.<br /><span>But better questions are worth exploring.</span></h2></div>
           </div>
           <div class="concise-grid">
-            <article class="concise-card reveal-on-scroll"><p>MARKET &amp; CUSTOMER</p><h3>Be easier to find, understand and remember.</h3><span>Digital presence · marketing ideas · sales content · customer insight</span></article>
-            <article class="concise-card reveal-on-scroll"><p>INFORMATION &amp; OPERATIONS</p><h3>Make work, tracking and decisions move with less friction.</h3><span>Data visibility · useful tools · workflow improvement · clearer signals</span></article>
-            <article class="concise-card reveal-on-scroll"><p>PRACTICAL AI</p><h3>Give AI a useful role in everyday work.</h3><span>Research · analysis · content acceleration · knowledge access</span></article>
-            <article class="concise-card reveal-on-scroll"><p>NEW DIRECTIONS</p><h3>Test an idea, model or business angle before committing to scale.</h3><span>New offers · planning tools · scenarios · early proposition tests</span></article>
+            <article class="concise-card reveal-on-scroll"><p>A B2C BRAND</p><h3>Could every customer question help improve the next one?</h3><span>Support journeys · demand signals · market research · customer insight</span></article>
+            <article class="concise-card reveal-on-scroll"><p>A RESTAURANT</p><h3>Could demand, inventory and menu decisions see the same picture?</h3><span>Review themes · waste patterns · menu research · demand planning</span></article>
+            <article class="concise-card reveal-on-scroll"><p>A REPAIR OR FIELD-SERVICE BUSINESS</p><h3>Could notes, photos and past fixes become a useful first diagnosis?</h3><span>Job triage · quote support · recurring faults · technician knowledge</span></article>
+            <article class="concise-card reveal-on-scroll"><p>A REGIONAL MANUFACTURER</p><h3>Could floor-level observations become earlier signals to act on?</h3><span>Quality patterns · maintenance clues · supplier research · planning models</span></article>
           </div>
-          <div class="concise-path reveal-on-scroll"><span>Clarify the question</span><span>Test the smallest useful idea</span><span>Choose the next move</span></div>
+          <div class="concise-note reveal-on-scroll"><p>The useful starting point is not “we need AI”; it is “what is currently harder than it should be?” Here are a few more prompts that might lead somewhere useful.</p></div>
+          <div class="concise-expansion reveal-on-scroll" aria-label="More examples to explore">
+            <p class="expansion-label">More starting points</p>
+            <div class="concise-expansion-grid">
+              <article class="concise-mini"><p>TRAVEL &amp; BOOKING</p><h3>Could choices feel clearer before a traveller needs to ask?</h3><span>Itinerary research · comparison support · service questions</span></article>
+              <article class="concise-mini"><p>PORTFOLIO ANALYSIS</p><h3>Could complex information be easier to compare and discuss?</h3><span>Research support · scenario views · clearer summaries</span></article>
+              <article class="concise-mini"><p>NGO OUTREACH</p><h3>Could impact stories reach the right supporters more thoughtfully?</h3><span>Grant research · outreach mapping · supporter communication</span></article>
+              <article class="concise-mini"><p>VIDEO &amp; CONTENT</p><h3>Could a raw idea move faster from research to a story worth watching?</h3><span>Research paths · story angles · production planning</span></article>
+              <article class="concise-mini"><p>MARKET EXPANSION</p><h3>Could one strong signal become a clearer expansion hypothesis?</h3><span>Audience research · local insight · channel experiments</span></article>
+              <article class="concise-mini"><p>A NEWSLETTER</p><h3>Could a recurring point of view be built on a richer research rhythm?</h3><span>Topic discovery · editorial planning · audience questions</span></article>
+              <article class="concise-mini"><p>SOCIAL CAMPAIGNS</p><h3>Could one useful market signal become a campaign worth testing within days?</h3><span>Audience angles · creative variants · campaign planning · learning loops</span></article>
+              <article class="concise-mini"><p>DIGITAL PRESENCE</p><h3>Could it become easier to be found, understood and remembered online?</h3><span>Discoverability · content systems · customer journeys · simple routines</span></article>
+              <article class="concise-mini"><p>NEW MARKET OPENINGS</p><h3>Could a new idea find a sharper place alongside deep-pocketed incumbents?</h3><span>Gap research · positioning questions · scenario thinking · differentiated starts</span></article>
+            </div>
+          </div>
+          <div class="concise-path reveal-on-scroll"><span>Understand the context</span><span>Map upside, downside and cost</span><span>Decide whether a small test makes sense</span></div>
         </div>
       </section>
 
@@ -338,10 +360,10 @@
       <section class="closing" id="contact">
         <canvas id="closing-field" aria-hidden="true"></canvas>
         <div class="wrap closing-inner">
-          <p class="eyebrow reveal-on-scroll">A useful next conversation</p>
-          <h2 class="reveal-on-scroll">Have a business question<br />worth <span>exploring?</span></h2>
-          <p class="closing-copy reveal-on-scroll">I value private, thoughtful conversations about business direction, AI possibilities and the technology questions that deserve a clearer answer.</p>
-          <button class="button button-light reveal-on-scroll" type="button" data-open-contact>Start a conversation</button>
+          <p class="eyebrow reveal-on-scroll">No pitch deck. No pre-decided tool.</p>
+          <h2 class="reveal-on-scroll">Start with an<br /><span>honest question.</span></h2>
+          <p class="closing-copy reveal-on-scroll">Bring a business challenge, hunch or something that seems harder than it should be. We can explore what may be possible—including the trade-offs—and decide whether a next step makes sense. You never know when an honest conversation becomes the next meaningful idea for growth or transformation.</p>
+          <button class="button button-light reveal-on-scroll" type="button" data-open-contact>Start a private conversation</button>
         </div>
       </section>
     </main>
@@ -359,15 +381,15 @@
     <dialog class="case-dialog contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
       <button class="dialog-close" type="button" data-close-contact aria-label="Close conversation options">Close</button>
       <div class="dialog-content">
-        <p class="dialog-kicker">Private conversation</p>
-        <h2 id="contact-dialog-title">Start with a question.</h2>
-        <p class="dialog-summary">A simple way to exchange context about a business challenge, an AI possibility or a technology decision that deserves a clearer view. There is no public form or obligation here.</p>
+        <p class="dialog-kicker">A no-pressure conversation</p>
+        <h2 id="contact-dialog-title">Bring a question, not a brief.</h2>
+        <p class="dialog-summary">There is no product to buy or prepared recommendation. We can explore your business context, possible use cases, benefits, drawbacks, financial implications and practical readiness. If it is not a fit, that is a useful answer too.</p>
         <div class="contact-options">
           <p class="dialog-kicker">Email</p>
           <p class="contact-email">dhruv.sharma.mailbox@gmail.com</p>
           <div class="contact-actions">
             <button class="button button-light" type="button" data-copy-email>Copy email address</button>
-            <a class="text-link" href="mailto:dhruv.sharma.mailbox@gmail.com?subject=Private%20conversation%20from%20your%20website">Open email app</a>
+            <a class="text-link" href="mailto:dhruv.sharma.mailbox@gmail.com?subject=Exploring%20an%20AI%20possibility">Open email app</a>
           </div>
         </div>
         <a class="text-link contact-linkedin" href="https://www.linkedin.com/in/dhruv-sharma" target="_blank" rel="noreferrer">Or connect on LinkedIn</a>
