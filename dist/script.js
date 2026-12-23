@@ -1,6 +1,21 @@
 (() => {
   const root = document.documentElement;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Always begin a freshly loaded page at the opening frame. This prevents a
+  // browser restoring a previous visit's scroll position or a retained in-page
+  // hash such as #contact on refresh.
+  if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+  function startAtTop() {
+    if (window.location.hash) {
+      window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}`);
+    }
+    window.scrollTo(0, 0);
+  }
+  requestAnimationFrame(startAtTop);
+  window.addEventListener("load", startAtTop, { once: true });
+  window.addEventListener("pageshow", startAtTop, { once: true });
+
   const isCinematic = () => !reducedMotion && !root.classList.contains("is-lightweight");
   const cinematicVideo = document.querySelector("[data-cinematic-video]");
   const lightweightSwitch = document.querySelector("[data-lightweight-switch]");
@@ -99,6 +114,19 @@
   themeToggle?.addEventListener("click", () => {
     setTheme(root.dataset.theme === "light" ? "dark" : "light", { persist: true });
   });
+
+  // Keep the navigation useful without leaving an anchor in the address bar
+  // that would send a later refresh back to a lower section.
+  document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}`);
+    });
+  });
+
   watchForSlowFrames();
   window.setTimeout(loadCinematicVideo, 360);
 
